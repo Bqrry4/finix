@@ -1426,11 +1426,14 @@ and the permissions will be set to TTYPERM.</p>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>Options for a <code>snooze</code> instance.
-See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooze(1)</a> for additional details.</p>
+  <div class="option-description"><html><head></head><body><p>A set of tasks to run on a schedule. Each task is a <code>finit</code> service which runs <code>snooze</code>,
+waits for the next matching time, runs the task and is then restarted. All patterns must
+match for a task to run. See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooze(1)</a> for additional details.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>attribute set of (submodule)</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
+</body></html></dd>
   </dl>
   <dl class="option-details option-sources">
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
@@ -1459,7 +1462,7 @@ See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooz
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>The command to execute.</p>
+  <div class="option-description"><html><head></head><body><p>The command to run at the scheduled time.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>main program, path or command</code></dd>
@@ -1474,11 +1477,54 @@ See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooz
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>Description of the generated finit service for this task.</p>
+  <div class="option-description"><html><head></head><body><p>A short description of this task, shown by <code>initctl</code>.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>string</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">snooze:&nbsp;‹name›</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.snooze.tasks._name_.jitter">
+  <h3 class="option-name">
+    <a href="#option-programs.snooze.tasks._name_.jitter" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.jitter</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Once the scheduled time is reached, wait a random amount of up to this duration
+before running.</p>
+<p>Seconds by default, or use an <code>m</code>, <code>h</code> or <code>d</code> suffix for minutes, hours or days.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">30</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.snooze.tasks._name_.randomDelay">
+  <h3 class="option-name">
+    <a href="#option-programs.snooze.tasks._name_.randomDelay" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.randomDelay</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Start looking for the next matching time a random amount of up to this duration
+later. A value larger than the gap between two matching times skips runs, use
+<code class="nixos-option">jitter</code> to delay a run without skipping any.</p>
+<p>Seconds by default, or use an <code>m</code>, <code>h</code> or <code>d</code> suffix for minutes, hours or days.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">5m</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
@@ -1491,44 +1537,28 @@ See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooz
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>day of month (1..31)</p>
-<p>The following syntax is used for the option:</p>
-<ul>
-<li>exact match: <code>3</code>, run on the 3rd</li>
-<li>alternation: <code>3,10,27</code>, run on the 3rd, 10th, and 27th</li>
-<li>range: <code>1-5</code>, run on the 1st through 5th</li>
-<li>star: <code>*</code>, run on every value</li>
-<li>repetition: <code>/5</code>, run every 5th value (5th, 10th, 15th, ...)</li>
-<li>shifted repetition: <code>2/5</code>, run every 5th value starting at 2 (7th, 12th, 17th, ...)</li>
-<li>and combinations of those: <code>1-10,15/5,28</code>.</li>
-</ul>
+  <div class="option-description"><html><head></head><body><p>The days of the month (<code>1</code>-<code>31</code>) on which to run. See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooze(1)</a> for
+the pattern syntax.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>string</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">*</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">1,15</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-programs.snooze.tasks._name_.schedule.day_of_year">
+<div class="option" id="option-programs.snooze.tasks._name_.schedule.dayOfYear">
   <h3 class="option-name">
-    <a href="#option-programs.snooze.tasks._name_.schedule.day_of_year" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.schedule.day_of_year</a>
+    <a href="#option-programs.snooze.tasks._name_.schedule.dayOfYear" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.schedule.dayOfYear</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>day of year (1..366)</p>
-<p>The following syntax is used for the option:</p>
-<ul>
-<li>exact match: <code>3</code>, run on the 3rd</li>
-<li>alternation: <code>3,10,27</code>, run on the 3rd, 10th, and 27th</li>
-<li>range: <code>1-5</code>, run on the 1st through 5th</li>
-<li>star: <code>*</code>, run on every value</li>
-<li>repetition: <code>/5</code>, run every 5th value (5th, 10th, 15th, ...)</li>
-<li>shifted repetition: <code>2/5</code>, run every 5th value starting at 2 (7th, 12th, 17th, ...)</li>
-<li>and combinations of those: <code>1-10,15/5,28</code>.</li>
-</ul>
+  <div class="option-description"><html><head></head><body><p>The days of the year (<code>1</code>-<code>366</code>) on which to run. See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooze(1)</a> for the
+pattern syntax.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>string</code></dd>
@@ -1545,21 +1575,14 @@ See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooz
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>hour (0..23)</p>
-<p>The following syntax is used for the option:</p>
-<ul>
-<li>exact match: <code>3</code>, run on the 3rd</li>
-<li>alternation: <code>3,10,27</code>, run on the 3rd, 10th, and 27th</li>
-<li>range: <code>1-5</code>, run on the 1st through 5th</li>
-<li>star: <code>*</code>, run on every value</li>
-<li>repetition: <code>/5</code>, run every 5th value (5th, 10th, 15th, ...)</li>
-<li>shifted repetition: <code>2/5</code>, run every 5th value starting at 2 (7th, 12th, 17th, ...)</li>
-<li>and combinations of those: <code>1-10,15/5,28</code>.</li>
-</ul>
+  <div class="option-description"><html><head></head><body><p>The hours (<code>0</code>-<code>23</code>) at which to run. See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooze(1)</a> for the pattern
+syntax.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>string</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">0</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">9-17</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
@@ -1572,21 +1595,14 @@ See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooz
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>minute (0..59)</p>
-<p>The following syntax is used for the option:</p>
-<ul>
-<li>exact match: <code>3</code>, run on the 3rd</li>
-<li>alternation: <code>3,10,27</code>, run on the 3rd, 10th, and 27th</li>
-<li>range: <code>1-5</code>, run on the 1st through 5th</li>
-<li>star: <code>*</code>, run on every value</li>
-<li>repetition: <code>/5</code>, run every 5th value (5th, 10th, 15th, ...)</li>
-<li>shifted repetition: <code>2/5</code>, run every 5th value starting at 2 (7th, 12th, 17th, ...)</li>
-<li>and combinations of those: <code>1-10,15/5,28</code>.</li>
-</ul>
+  <div class="option-description"><html><head></head><body><p>The minutes (<code>0</code>-<code>59</code>) at which to run. See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooze(1)</a> for the pattern
+syntax.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>string</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">0</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">/15</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
@@ -1599,21 +1615,14 @@ See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooz
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>month (1..12)</p>
-<p>The following syntax is used for the option:</p>
-<ul>
-<li>exact match: <code>3</code>, run on the 3rd</li>
-<li>alternation: <code>3,10,27</code>, run on the 3rd, 10th, and 27th</li>
-<li>range: <code>1-5</code>, run on the 1st through 5th</li>
-<li>star: <code>*</code>, run on every value</li>
-<li>repetition: <code>/5</code>, run every 5th value (5th, 10th, 15th, ...)</li>
-<li>shifted repetition: <code>2/5</code>, run every 5th value starting at 2 (7th, 12th, 17th, ...)</li>
-<li>and combinations of those: <code>1-10,15/5,28</code>.</li>
-</ul>
+  <div class="option-description"><html><head></head><body><p>The months (<code>1</code>-<code>12</code>) in which to run. See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooze(1)</a> for the pattern
+syntax.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>string</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">*</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">1,7</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
@@ -1626,17 +1635,8 @@ See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooz
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>second (0..59)</p>
-<p>The following syntax is used for the option:</p>
-<ul>
-<li>exact match: <code>3</code>, run on the 3rd</li>
-<li>alternation: <code>3,10,27</code>, run on the 3rd, 10th, and 27th</li>
-<li>range: <code>1-5</code>, run on the 1st through 5th</li>
-<li>star: <code>*</code>, run on every value</li>
-<li>repetition: <code>/5</code>, run every 5th value (5th, 10th, 15th, ...)</li>
-<li>shifted repetition: <code>2/5</code>, run every 5th value starting at 2 (7th, 12th, 17th, ...)</li>
-<li>and combinations of those: <code>1-10,15/5,28</code>.</li>
-</ul>
+  <div class="option-description"><html><head></head><body><p>The seconds (<code>0</code>-<code>59</code>) at which to run. See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooze(1)</a> for the pattern
+syntax.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>string</code></dd>
@@ -1647,23 +1647,14 @@ See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooz
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-programs.snooze.tasks._name_.schedule.week_of_year">
+<div class="option" id="option-programs.snooze.tasks._name_.schedule.weekOfYear">
   <h3 class="option-name">
-    <a href="#option-programs.snooze.tasks._name_.schedule.week_of_year" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.schedule.week_of_year</a>
+    <a href="#option-programs.snooze.tasks._name_.schedule.weekOfYear" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.schedule.weekOfYear</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>week of year (1..53)</p>
-<p>The following syntax is used for the option:</p>
-<ul>
-<li>exact match: <code>3</code>, run on the 3rd</li>
-<li>alternation: <code>3,10,27</code>, run on the 3rd, 10th, and 27th</li>
-<li>range: <code>1-5</code>, run on the 1st through 5th</li>
-<li>star: <code>*</code>, run on every value</li>
-<li>repetition: <code>/5</code>, run every 5th value (5th, 10th, 15th, ...)</li>
-<li>shifted repetition: <code>2/5</code>, run every 5th value starting at 2 (7th, 12th, 17th, ...)</li>
-<li>and combinations of those: <code>1-10,15/5,28</code>.</li>
-</ul>
+  <div class="option-description"><html><head></head><body><p>The ISO weeks of the year (<code>1</code>-<code>53</code>) in which to run. See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooze(1)</a> for
+the pattern syntax.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>string</code></dd>
@@ -1680,21 +1671,15 @@ See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooz
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>weekday (0..7, sunday is 0 and 7)</p>
-<p>The following syntax is used for the option:</p>
-<ul>
-<li>exact match: <code>3</code>, run on the 3rd</li>
-<li>alternation: <code>3,10,27</code>, run on the 3rd, 10th, and 27th</li>
-<li>range: <code>1-5</code>, run on the 1st through 5th</li>
-<li>star: <code>*</code>, run on every value</li>
-<li>repetition: <code>/5</code>, run every 5th value (5th, 10th, 15th, ...)</li>
-<li>shifted repetition: <code>2/5</code>, run every 5th value starting at 2 (7th, 12th, 17th, ...)</li>
-<li>and combinations of those: <code>1-10,15/5,28</code>.</li>
-</ul>
+  <div class="option-description"><html><head></head><body><p>The days of the week (<code>0</code>-<code>7</code>, sunday is both <code>0</code> and <code>7</code>) on which to run. Unlike
+cron, this must match together with <code class="nixos-option">day</code>, not instead of it. See
+<a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooze(1)</a> for the pattern syntax.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>string</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">*</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">1-5</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
@@ -1707,11 +1692,34 @@ See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooz
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>Shell commands executed as the main process.</p>
+  <div class="option-description"><html><head></head><body><p>Shell commands to run at the scheduled time. When set, this takes precedence over
+<code class="nixos-option">command</code>.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>strings concatenated with "\n"</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-programs.snooze.tasks._name_.slack">
+  <h3 class="option-name">
+    <a href="#option-programs.snooze.tasks._name_.slack" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.slack</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>How late a run may start and still count. Combined with <code class="nixos-option">timeFile</code> this
+decides how far back a missed run is caught up, e.g. a daily task with a slack of
+<code>1d</code> catches up on any run missed within the last day.</p>
+<p>Seconds by default, or use an <code>m</code>, <code>h</code> or <code>d</code> suffix for minutes, hours or days.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">60</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">1d</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
@@ -1724,86 +1732,38 @@ See <a href="https://man.voidlinux.org/snooze.1" class="manpage-reference">snooz
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>Path of the timefile location.</p>
-<p>If <code>timeFile</code> does not exist, it will be assumed outdated enough to ensure earliest execution.</p>
+  <div class="option-description"><html><head></head><body><p>A file whose modification time records the last run of this task. It is touched
+whenever the task finishes, whether it succeeded or failed, but not when the task
+is interrupted by a signal, e.g. on shutdown.</p>
+<p>On start, <code>snooze</code> looks for the first matching time since that modification time,
+so a run missed while the machine was off happens as soon as possible. A missing
+file counts as never having run.</p>
+<p>Set to <code>null</code> to only ever run at the next matching time.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">/var/cache/snooze/{name}</span><span style="color:rgb(152,195,121);">"</span><br><span style="color:rgb(171,178,191);">or</span>&nbsp;<span style="color:rgb(171,178,191);">when</span>&nbsp;<span style="color:rgb(171,178,191);">user</span>&nbsp;<span style="color:rgb(171,178,191);">is</span>&nbsp;<span style="color:rgb(171,178,191);">specified</span><span style="color:rgb(132,139,152);">:</span><br><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">/var/cache/snooze/{user}/{name}</span><span style="color:rgb(152,195,121);">"</span><br></code></pre></body></html>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">/var/cache/snooze/</span><span style="color:rgb(232,102,113);">${</span><span style="color:rgb(171,178,191);">user</span><span style="color:rgb(232,102,113);">}</span><span style="color:rgb(152,195,121);">/</span><span style="color:rgb(232,102,113);">${</span><span style="color:rgb(171,178,191);">name</span><span style="color:rgb(232,102,113);">}</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-programs.snooze.tasks._name_.timing.jitter">
+<div class="option" id="option-programs.snooze.tasks._name_.timeWait">
   <h3 class="option-name">
-    <a href="#option-programs.snooze.tasks._name_.timing.jitter" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.timing.jitter</a>
+    <a href="#option-programs.snooze.tasks._name_.timeWait" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.timeWait</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>Delay execution randomly up to <code>jitter</code> seconds later than scheduled time.</p>
-<p>The duration is parsed as seconds, unless a postfix of <code>m</code> for minutes, <code>h</code> for hours, or <code>d</code> for days is used.</p>
+  <div class="option-description"><html><head></head><body><p>The minimum time between two runs, measured from the modification time of
+<code class="nixos-option">timeFile</code>.</p>
+<p>Seconds by default, or use an <code>m</code>, <code>h</code> or <code>d</code> suffix for minutes, hours or days.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
 </body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-programs.snooze.tasks._name_.timing.randDelay">
-  <h3 class="option-name">
-    <a href="#option-programs.snooze.tasks._name_.timing.randDelay" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.timing.randDelay</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Delay determination of scheduled time randomly up to <code>randDelay</code> seconds later.</p>
-<p>The duration is parsed as seconds, unless a postfix of <code>m</code> for minutes, <code>h</code> for hours, or <code>d</code> for days is used.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-programs.snooze.tasks._name_.timing.slack">
-  <h3 class="option-name">
-    <a href="#option-programs.snooze.tasks._name_.timing.slack" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.timing.slack</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Commands are executed even if they are <code>slack</code> seconds late.
-This will not result in immediate execution unless <code>timeFile</code> is used.</p>
-<p>The duration is parsed as seconds, unless a postfix of <code>m</code> for minutes, <code>h</code> for hours, or <code>d</code> for days is used.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">60</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/finix-community/finix/blob/main/modules/programs/snooze" target="_blank" rel="noopener noreferrer">&lt;finix/modules/programs/snooze&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-programs.snooze.tasks._name_.timing.timeWait">
-  <h3 class="option-name">
-    <a href="#option-programs.snooze.tasks._name_.timing.timeWait" class="option-anchor">programs.snooze.tasks.&lt;name&gt;.timing.timeWait</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>When provided, execution will not start earlier than the mtime of <code>timeFile</code> plus <code>timeWait</code> seconds.
-When not provided, snooze will start finding the first matching time starting from the mtime of <code>timeFile</code>, and taking <code>slack</code> into account.</p>
-<p>The duration is parsed as seconds, unless a postfix of <code>m</code> for minutes, <code>h</code> for hours, or <code>d</code> for days is used.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">1h</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
@@ -1816,7 +1776,7 @@ When not provided, snooze will start finding the first matching time starting fr
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>The user this service should be executed as.</p>
+  <div class="option-description"><html><head></head><body><p>The user this task runs as. When <code>null</code> the task runs as <code>root</code>.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
